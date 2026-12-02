@@ -12,6 +12,7 @@
   :root{
     --paper:#f6f6f4; --ink:#0f1115; --muted:#5d636e; --line:#e0e1de;
     --accent:#2b4cf2; --card:#eeeeeb;
+    --c-bg:#0f1115; --c-fg:#f6f6f4;
     --serif:'Bricolage Grotesque',system-ui,sans-serif;
     --sans:'IBM Plex Sans',system-ui,sans-serif;
     --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -19,6 +20,7 @@
   [data-theme="dark"]{
     --paper:#0c0e11; --ink:#e7e9ec; --muted:#8a919c; --line:#22262c;
     --accent:#7f98ff; --card:#13161a;
+    --c-bg:#15181d; --c-fg:#e7e9ec;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -42,7 +44,7 @@
   .toggle:hover{border-color:var(--ink)}
 
   /* hero */
-  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+  .hero{padding-top:110px;padding-bottom:90px;border-bottom:1px solid var(--line)}
   .status{display:inline-flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:36px}
   .dot{width:8px;height:8px;border-radius:50%;background:#3aa65b;box-shadow:0 0 0 4px rgba(58,166,91,.18)}
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.6vw,104px);line-height:.98;letter-spacing:-.035em;max-width:14ch}
@@ -105,38 +107,127 @@
   .langs b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.02em}
   .langs li .mono{color:var(--muted);font-size:11.5px}
   /* contact */
-  .contact{background:var(--ink);color:var(--paper);padding:110px 0 40px}
+  .contact{background:var(--c-bg);color:var(--c-fg);border-top:1px solid var(--line);padding:110px 0 40px}
   .contact .mono{color:#8a919c}
   .contact h2{font-size:clamp(42px,7.4vw,100px);letter-spacing:-.04em;margin:22px 0 48px}
   .mail{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-size:clamp(28px,4.4vw,58px);border-bottom:1px solid #3a3f47;padding-bottom:6px;transition:color .2s,border-color .2s}
   .mail:hover{color:var(--accent);border-color:var(--accent)}
   .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:56px}
   .links a{border:1px solid #2c3138;border-radius:999px;padding:11px 18px;font-size:15px;transition:all .2s}
-  .links a:hover{background:var(--paper);color:var(--ink)}
+  .links a:hover{background:var(--c-fg);color:var(--c-bg)}
   .links a span{color:#8a919c;margin-left:6px}
   footer{display:flex;justify-content:space-between;margin-top:110px;padding-top:24px;border-top:1px solid #22262c;color:#8a919c}
 
+  .sep{display:block;font-style:normal}
+  /* progress bar */
+  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+  /* rotating word */
+  .rot{display:inline-block;transition:opacity .35s,transform .35s}
+  .rot.out{opacity:0;transform:translateY(.15em)}
+  /* map animation */
+  .ring{transform-origin:center;transform-box:fill-box;animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+  /* menu */
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:11.5px;text-transform:uppercase}
+  .sheet{position:fixed;inset:60px 0 auto 0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 20px;display:none;flex-direction:column}
+  .sheet.open{display:flex}
+  .sheet a{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-.02em;padding:12px 0;border-bottom:1px solid var(--line)}
+  .sheet a:last-child{border:none}
+  /* copy email */
+  .mail-row{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .copy{font-family:var(--mono);font-size:12px;text-transform:uppercase;background:none;border:1px solid #2c3138;color:var(--c-fg);border-radius:999px;padding:8px 14px;cursor:pointer}
+  .copy:hover{background:var(--c-fg);color:var(--c-bg)}
+  /* stack flow */
+  .flow{position:relative;height:300px;border:1px solid var(--line);border-radius:10px 10px 0 0;background:
+        radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/22px 22px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+  .flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .flow .wire{fill:none;stroke:var(--muted);stroke-opacity:.35;stroke-width:2}
+  .flow .wire.dash{stroke:var(--accent);stroke-opacity:.6;stroke-dasharray:2 10;animation:dash 1.2s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-24}}
+  .pkt{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:3;pointer-events:none;
+       box-shadow:0 0 0 6px color-mix(in srgb,currentColor 22%,transparent);background:currentColor}
+  .pkt.req{color:#2f9e55}.pkt.res{color:var(--accent)}.pkt.atk{color:#d9452b}
+  .tagpop{position:absolute;z-index:4;transform:translate(-50%,-100%);font-family:var(--mono);font-size:11px;text-transform:uppercase;
+          padding:4px 8px;border-radius:6px;color:#fff;pointer-events:none;animation:pop 1s ease forwards;white-space:nowrap}
+  .tagpop.blk{background:#d9452b}.tagpop.ok{background:#2f9e55}
+  @keyframes pop{0%{opacity:0;margin-top:0}15%{opacity:1;margin-top:-10px}75%{opacity:1}100%{opacity:0;margin-top:-22px}}
+  .node.block{animation:shake .4s}
+  @keyframes shake{25%{margin-left:-5px}50%{margin-left:5px}75%{margin-left:-3px}}
+  .node{position:absolute;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:14px;border:1px solid var(--ink);
+        background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+        cursor:pointer;font:inherit;transition:transform .2s,background .2s,color .2s,border-color .2s;z-index:2}
+  .node b{font-family:var(--mono);font-size:17px;font-weight:500}
+  .node span{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+  .node:hover,.node.sel{background:var(--ink);color:var(--paper)}
+  .node:hover span,.node.sel span{color:var(--paper);opacity:.7}
+  .node.hit{transform:translate(-50%,-50%) scale(1.08);border-color:var(--accent)}
+  .node.block{border-color:#d9452b;box-shadow:0 0 0 6px rgba(217,69,43,.18)}
+  .flow-bar{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:1px solid var(--line);border-top:none;
+            border-radius:0 0 10px 10px;padding:18px 20px;background:var(--card)}
+  .flow-info b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.02em;display:block;margin-bottom:2px}
+  .flow-info p{color:var(--muted);font-size:15px}
+  .flow-ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .flow-ctl button{font:inherit;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+  .flow-ctl button:hover{background:var(--ink);color:var(--paper)}
+  .flow-ctl .atk{border-color:#d9452b;color:#d9452b}
+  .flow-ctl .atk:hover{background:#d9452b;color:#fff}
+  .flow-stats{display:flex;gap:22px;color:var(--muted);margin-top:14px;flex-wrap:wrap}
+  .flow-stats b{color:var(--ink);font-weight:500}
+  .h-s{display:none}
+  .hint{position:absolute;left:16px;top:12px;color:var(--muted);z-index:1;pointer-events:none}
   /* reveal */
   .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
   .rv.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
+  @media (max-width:1024px){
+    .head,.about,.langs{grid-template-columns:160px 1fr;gap:28px}
+    .row{grid-template-columns:70px 1fr 1.4fr;}
+    .row .tech{grid-column:3;text-align:left}
+    .langs ul{grid-template-columns:repeat(3,1fr);row-gap:18px}
+  }
   @media (max-width:900px){
+    .flow-bar{grid-template-columns:1fr}
+    .flow-ctl{justify-content:flex-start}
+    .wrap{padding:0 22px}
     .bar nav,.clock{display:none}
-    .hero{padding:70px 0 60px}
-    .hero-foot,.head,.about,.featured{grid-template-columns:1fr}
-    .head,.about{gap:8px}
+    .menu-btn{display:inline-block}
+    .hero{padding-top:64px;padding-bottom:56px}
+    .status{margin-bottom:26px;align-items:flex-start;line-height:1.5}
+    .dot{margin-top:4px;flex:none}
+    .hero-foot{grid-template-columns:1fr;gap:28px;margin-top:40px}
+    .hero-foot p{font-size:17px}
+    .head,.about,.langs{grid-template-columns:1fr;gap:10px}
+    .head{margin-bottom:36px}
+    .featured{grid-template-columns:1fr}
     .feat-visual{min-height:240px}
-    .feat-text{padding:30px}
-    .row{grid-template-columns:58px 1fr;gap:10px 16px}
-    .row p,.row .tech{grid-column:2;text-align:left}
+    .feat-text{padding:28px}
+    .row{grid-template-columns:1fr;gap:8px;padding:26px 0}
+    .row:hover{padding-left:0}
+    .row .tech{grid-column:auto;text-align:left;line-height:1.7}
+    .sep{display:inline}.sep::before{content:' · '}
     .skills{grid-template-columns:1fr 1fr}
-    .skill{padding:24px 16px!important;border-bottom:1px solid var(--line)}
-    .skill:nth-child(2n){border-right:none}
-    section{padding:72px 0}
-    footer{flex-direction:column;gap:8px}
-    .langs{grid-template-columns:1fr;gap:8px}
+    .skill{padding:22px 14px 22px 0!important;border-right:none;border-bottom:1px solid var(--line)}
+    .skill:nth-child(2n){padding-left:14px!important;border-left:1px solid var(--line)}
+    .langs{margin-top:44px}
     .langs ul{grid-template-columns:1fr 1fr;row-gap:16px}
+    section{padding:72px 0}
+    .contact{padding:80px 0 32px}
+    .mail{font-size:clamp(22px,7vw,40px);word-break:break-all}
+    footer{flex-direction:column;gap:8px;margin-top:72px}
+  }
+  @media (max-width:640px){
+    .flow{height:580px}
+    .h-l{display:none}.h-s{display:inline}
+    .node{width:76px;height:76px}
+  }
+  @media (max-width:420px){
+    .flow-ctl button{flex:1}
+    .wrap{padding:0 18px}
+    h1{font-size:42px}
+    .btns .btn{flex:1;justify-content:center}
+    .skills{grid-template-columns:1fr}
+    .skill:nth-child(2n){padding-left:0!important;border-left:none}
   }
 </style>
 </head>
@@ -146,19 +237,24 @@
   <div class="wrap bar">
     <a href="#top" class="name">Bajes Yaghi</a>
     <nav class="mono">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="#stack">Stack</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <div class="bar-right">
       <span class="mono clock" id="clock">Bangi, MY</span>
       <button class="toggle" id="toggle" aria-label="Toggle dark mode">Dark</button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
     </div>
   </div>
+  <div class="progress" id="progress"></div>
 </header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a href="#stack">Stack</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
 
 <main id="top">
   <div class="wrap hero">
-    <div class="status mono rv"><span class="dot"></span> Intern at BlackBerry CCoE · Open to opportunities</div>
-    <h1 class="rv">I build apps, systems &amp; networks that <em>actually work.</em></h1>
+    <div class="status mono rv"><span class="dot"></span> · Open to opportunities</div>
+    <h1 class="rv">I build apps, systems &amp; networks that <em class="rot" id="rot">actually work.</em></h1>
     <div class="hero-foot">
       <p class="rv">Computer Science undergraduate at <strong>Universiti Kebangsaan Malaysia</strong>. I work across mobile development, full-stack web, and network security, building practical, user-centred software from the database up.</p>
       <div class="btns rv">
@@ -168,7 +264,27 @@
     </div>
   </div>
 
-  <section id="work">
+  <section id="stack">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono">How it fits</span>
+        <h2>Every layer, end to end.</h2>
+      </div>
+      <div class="rv">
+        <div class="flow" id="flow" aria-label="Interactive diagram of the layers I build">
+          <span class="hint mono"><span class="h-l">Click a layer · click empty space to send a request</span><span class="h-s">Tap a layer · tap space to send</span></span>
+          <svg id="flowSvg" aria-hidden="true"><polyline class="wire" id="wireA"/><polyline class="wire dash" id="wireB"/></svg>
+        </div>
+        <div class="flow-bar">
+          <div class="flow-info" id="flowInfo"><b>Pick a layer</b><p>Each node shows what I've built at that part of the stack.</p></div>
+          <div class="flow-ctl"><button type="button" id="sendReq">Send request</button><button type="button" class="atk" id="sendAtk">Launch attack</button></div>
+        </div>
+        <div class="flow-stats mono"><span>Requests sent <b id="stSent">0</b></span><span>Responses delivered <b id="stServed">0</b></span><span>Attacks blocked <b id="stBlocked">0</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:20px">
     <div class="wrap">
       <div class="head rv">
         <span class="mono">Selected work</span>
@@ -177,9 +293,9 @@
 
       <article class="featured rv">
         <div class="feat-text">
-          <span class="pill mono">● Currently building</span>
+          <span class="pill mono">Featured · Completed</span>
           <h3>QuietSpace</h3>
-          <p>A cross-platform study finder for UKM students. It shows which study zones are free right now and uses AI to predict campus crowding, so you stop walking from library to library looking for a seat.</p>
+          <p>A cross-platform study finder for UKM students, built for Android and iOS. It shows which study zones are free right now and uses AI to predict campus crowding, so you stop walking from library to library looking for a seat.</p>
           <div class="stack mono"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Google Maps API</span><span>AI prediction</span></div>
         </div>
         <div class="feat-visual" aria-hidden="true">
@@ -194,12 +310,12 @@
             <rect x="250" y="190" width="90" height="60" fill="#1c2026"/>
             <rect x="230" y="40" width="60" height="70" fill="#1c2026"/>
             <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e7e9ec">
-              <circle cx="175" cy="195" r="7" fill="#3aa65b"/><circle cx="175" cy="195" r="16" fill="none" stroke="#3aa65b" opacity=".4"/>
-              <text x="190" y="170">LIB · 12 free</text>
+              <circle class="ring" cx="175" cy="195" r="10" fill="none" stroke="#3aa65b" stroke-width="1.5"/><circle cx="175" cy="195" r="7" fill="#3aa65b"/>
+              <text x="190" y="170" id="z1">LIB · 12 free</text>
               <circle cx="295" cy="220" r="7" fill="#7f98ff"/>
-              <text x="275" y="270">FTSM · busy</text>
+              <text x="275" y="270" id="z2">FTSM · busy</text>
               <circle cx="260" cy="75" r="7" fill="#e8b33a"/>
-              <text x="275" y="60">PTSL · 40%</text>
+              <text x="275" y="60" id="z3">PTSL · 40%</text>
             </g>
           </svg>
         </div>
@@ -210,37 +326,37 @@
           <span class="num mono live">Live ↗</span>
           <h4>WebCraft</h4>
           <p>A web design studio I run with fellow UKM CS students, building sites for small businesses: custom websites, e-commerce with Stripe, PayPal and Razorpay payments, landing pages, SEO and ongoing maintenance.</p>
-          <span class="tech mono">React · Next.js<br>Node.js<br>SEO · Payments</span>
+          <span class="tech mono">React · Next.js<i class="sep"></i>Node.js<i class="sep"></i>SEO · Payments</span>
         </a>
         <a class="row rv" href="https://url-ruddy-ten.vercel.app" target="_blank" rel="noopener">
           <span class="num mono live">Live ↗</span>
           <h4>SentryURL</h4>
           <p>A zero-trust URL threat scanner. It scores any link from 0 to 100 by checking for punycode homographs, brand-impersonating subdomains, raw IPs on unsafe ports, credential tricks with @, high-entropy (DGA-style) domains and risky TLDs, then logs a forensic report.</p>
-          <span class="tech mono">Cybersecurity<br>Heuristics · Entropy<br>Vercel</span>
+          <span class="tech mono">Cybersecurity<i class="sep"></i>Heuristics · Entropy<i class="sep"></i>Vercel</span>
         </a>
         <div class="row rv">
           <span class="num mono">Done</span>
           <h4>Hublot Inventory &amp; POS</h4>
           <p>Full-stack point-of-sale and inventory system for luxury retail. Staff manage customers, stock and order history, with role-based access control and automatic invoices with unique IDs.</p>
-          <span class="tech mono">PHP · MySQL<br>Bootstrap · LAMP<br>RBAC</span>
+          <span class="tech mono">PHP · MySQL<i class="sep"></i>Bootstrap · LAMP<i class="sep"></i>RBAC</span>
         </div>
         <div class="row rv">
           <span class="num mono">Done</span>
           <h4>MedTime</h4>
           <p>Native Android medication tracker aligned with UN SDG 3. Five-screen navigation, reactive UI through ViewModel, and a Material You interface with custom time pickers for dose alerts.</p>
-          <span class="tech mono">Kotlin<br>Jetpack Compose<br>Material You</span>
+          <span class="tech mono">Kotlin<i class="sep"></i>Jetpack Compose<i class="sep"></i>Material You</span>
         </div>
         <div class="row rv">
           <span class="num mono">Done</span>
           <h4>Secure Network Topology</h4>
           <p>Forensic-ready enterprise network with IDS/IPS, OSPF routing, NAT, VLAN segmentation and ACLs, fully designed, simulated and documented in Cisco Packet Tracer.</p>
-          <span class="tech mono">Packet Tracer · OSPF<br>NAT / ACL · VLAN<br>IDS / IPS</span>
+          <span class="tech mono">Packet Tracer · OSPF<i class="sep"></i>NAT / ACL · VLAN<i class="sep"></i>IDS / IPS</span>
         </div>
         <div class="row rv">
           <span class="num mono">Done</span>
           <h4>PHP MVC Framework</h4>
           <p>A custom MVC framework written from scratch for academic project management, with dynamic routing, clean separation of concerns and secure MySQL access through PDO.</p>
-          <span class="tech mono">PHP · MySQL<br>PDO<br>MVC</span>
+          <span class="tech mono">PHP · MySQL<i class="sep"></i>PDO<i class="sep"></i>MVC</span>
         </div>
       </div>
     </div>
@@ -257,19 +373,19 @@
           <span class="num mono live">Now</span>
           <h4>BlackBerry: Cybersecurity Center of Excellence</h4>
           <p>Intern at BlackBerry's CCoE in Malaysia, working in a professional cybersecurity environment alongside my studies.</p>
-          <span class="tech mono">Internship<br>Present</span>
+          <span class="tech mono">Internship<i class="sep"></i>Present</span>
         </div>
         <div class="row rv">
           <span class="num mono">Past</span>
           <h4>Bee Gallery, Penang: Tourist Guide</h4>
           <p>Guided local and international visitors through the gallery, presenting the history of beekeeping and the benefits of bee products. Working with visitors every day is where my Bahasa Malaysia became fluent.</p>
-          <span class="tech mono">5 months<br>Hybrid</span>
+          <span class="tech mono">5 months<i class="sep"></i>Hybrid</span>
         </div>
         <div class="row rv">
           <span class="num mono">Edu</span>
           <h4>Universiti Kebangsaan Malaysia</h4>
           <p>Bachelor of Computer Science. Coursework and projects across mobile development, web systems, databases and network security.</p>
-          <span class="tech mono">B.CS<br>In progress</span>
+          <span class="tech mono">B.CS<i class="sep"></i>In progress</span>
         </div>
       </div>
     </div>
@@ -293,7 +409,7 @@
   <section id="about" style="padding-top:20px">
     <div class="wrap about rv">
       <span class="mono">About</span>
-      <p>I like problems that sit between layers: <span>the app on your phone, the server behind it, and the network that connects them.</span> I'm looking for roles in software development, network administration and database engineering.</p>
+      <p>I like problems that sit between layers: <span>the app on your phone, the server behind it, and the network that connects them.</span> I'm looking for roles in cybersecurity, SOC analysis, penetration testing and network engineering.</p>
     </div>
     <div class="wrap langs rv">
       <span class="mono">Languages</span>
@@ -312,7 +428,7 @@
   <div class="wrap">
     <span class="mono">Contact</span>
     <h2>Let's build something.</h2>
-    <a class="mail" href="mailto:bajesyaghi7@gmail.com">bajesyaghi7@gmail.com ↗</a>
+    <div class="mail-row"><a class="mail" href="mailto:bajesyaghi7@gmail.com">bajesyaghi7@gmail.com ↗</a><button class="copy" id="copy" type="button">Copy</button></div>
     <div class="links">
       <a href="https://www.linkedin.com/in/bajes-m-b-yaghi-35b415346/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
       <a href="https://github.com/3ajes" target="_blank" rel="noopener">GitHub <span>↗</span></a>
@@ -344,6 +460,111 @@
   // reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
+  menuBtn.addEventListener('click', () => { const o = sheet.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); menuBtn.textContent = o ? 'Close' : 'Menu'; });
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { sheet.classList.remove('open'); menuBtn.textContent = 'Menu'; menuBtn.setAttribute('aria-expanded', false); }));
+
+  // scroll progress
+  const bar = document.getElementById('progress');
+  addEventListener('scroll', () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`; }, {passive:true});
+
+  // rotating hero phrase
+  const rot = document.getElementById('rot'), phrases = ['actually work.','stay secure.','feel simple.','ship on time.']; let pi = 0;
+  if (!reduce) setInterval(() => { rot.classList.add('out'); setTimeout(() => { pi = (pi + 1) % phrases.length; rot.textContent = phrases[pi]; rot.classList.remove('out'); }, 350); }, 2800);
+
+  // QuietSpace live-ish map
+  const z1 = document.getElementById('z1'), z2 = document.getElementById('z2'), z3 = document.getElementById('z3');
+  if (!reduce) setInterval(() => {
+    z1.textContent = 'LIB · ' + (6 + Math.floor(Math.random()*14)) + ' free';
+    z2.textContent = 'FTSM · ' + (Math.random() > .5 ? 'busy' : 'filling up');
+    z3.textContent = 'PTSL · ' + (25 + Math.floor(Math.random()*50)) + '%';
+  }, 3000);
+
+  // ---- interactive stack flow ----
+  (() => {
+    const flow = document.getElementById('flow'), wA = document.getElementById('wireA'), wB = document.getElementById('wireB');
+    const info = document.getElementById('flowInfo');
+    const el = id => document.getElementById(id);
+    const N = [
+      {k:'APP', l:'Mobile', t:'Mobile apps', d:'QuietSpace (Flutter + Firebase) and MedTime (Kotlin + Jetpack Compose). The part people actually hold.'},
+      {k:'NET', l:'Network', t:'Network', d:'OSPF routing, VLANs, NAT and ACLs, designed and simulated in my Secure Network Topology project.'},
+      {k:'FW',  l:'Security', t:'Security', d:'IDS/IPS and access control, plus SentryURL for catching phishing links. Currently interning at BlackBerry CCoE.'},
+      {k:'API', l:'Backend', t:'Backend', d:'A PHP MVC framework built from scratch, the Hublot POS, and React/Next.js/Node sites for WebCraft clients.'},
+      {k:'DB',  l:'Data', t:'Data', d:"MySQL with PDO for Hublot inventory and orders, and Firebase for QuietSpace's live occupancy data."}
+    ];
+    let P = [], sel = -1;
+    const count = { sent:0, served:0, blocked:0 };
+    const bump = k => { count[k]++; el({sent:'stSent', served:'stServed', blocked:'stBlocked'}[k]).textContent = count[k]; };
+
+    N.forEach((n, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'node';
+      b.innerHTML = `<b>${n.k}</b><span>${n.l}</span>`; b.setAttribute('aria-label', n.t);
+      b.addEventListener('click', e => { e.stopPropagation(); select(i); request(i); });
+      flow.appendChild(b); n.el = b;
+    });
+
+    function layout() {
+      const W = flow.clientWidth, H = flow.clientHeight, narrow = W < 600;
+      P = N.map((n, i) => narrow ? {x: W * (i % 2 ? .7 : .3), y: H * (.17 + i * .175)} : {x: W * (.09 + i * .205), y: H * (i % 2 ? .62 : .42)});
+      N.forEach((n, i) => { n.el.style.left = P[i].x + 'px'; n.el.style.top = P[i].y + 'px'; });
+      const pts = P.map(p => p.x + ',' + p.y).join(' ');
+      wA.setAttribute('points', pts); wB.setAttribute('points', pts);
+    }
+    function select(i) {
+      if (sel >= 0) N[sel].el.classList.remove('sel');
+      sel = i; N[i].el.classList.add('sel');
+      info.innerHTML = `<b>${N[i].t}</b><p>${N[i].d}</p>`;
+    }
+    function flash(i, c = 'hit') { const e = N[i].el; e.classList.remove(c); void e.offsetWidth; e.classList.add(c); setTimeout(() => e.classList.remove(c), c === 'block' ? 450 : 220); }
+    function tag(i, text, cls) {
+      const t = document.createElement('span'); t.className = 'tagpop ' + cls; t.textContent = text;
+      t.style.left = P[i].x + 'px'; t.style.top = (P[i].y - 50) + 'px'; flow.appendChild(t); setTimeout(() => t.remove(), 1000);
+    }
+    // move a packet along node indices using the Web Animations API (runs smoothly, starts instantly)
+    function travel(path, kind, done) {
+      const d = document.createElement('span'); d.className = 'pkt ' + kind; flow.appendChild(d);
+      const frames = path.map(i => ({ transform: `translate(${P[i].x}px, ${P[i].y}px)` }));
+      d.style.transform = frames[0].transform;
+      const per = 330, anim = d.animate(frames, { duration: per * (path.length - 1), easing: 'linear', fill: 'forwards' });
+      path.slice(1).forEach((i, k) => setTimeout(() => flash(i), per * (k + 1)));
+      anim.onfinish = () => { d.remove(); done && done(); };
+    }
+    function request(from = 0) {
+      bump('sent'); flash(from);
+      const out = [0,1,2,3,4].slice(from);
+      const back = () => travel([4,3,2,1,0], 'res', () => { bump('served'); tag(0, 'Response ✓', 'ok'); });
+      out.length < 2 ? back() : travel(out, 'req', () => { tag(4, 'Query OK', 'ok'); back(); });
+    }
+    function attack() {
+      flash(0);
+      travel([0,1,2], 'atk', () => { bump('blocked'); flash(2, 'block'); tag(2, 'Blocked', 'blk'); });
+    }
+    let lastUser = 0;
+    const user = fn => () => { lastUser = Date.now(); fn(); };
+    el('sendReq').addEventListener('click', user(() => request(0)));
+    el('sendAtk').addEventListener('click', user(attack));
+    flow.addEventListener('click', user(() => request(0)));
+    N.forEach(n => n.el.addEventListener('click', () => lastUser = Date.now()));
+
+    layout(); addEventListener('resize', layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(flow);
+    // light background traffic, paused while the visitor is playing so their clicks stand out
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      setInterval(() => { if (Date.now() - lastUser > 6000 && !document.hidden) Math.random() < .25 ? attack() : request(0); }, 2600);
+  })();
+
+  // copy email
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('bajesyaghi7@gmail.com'); copyBtn.textContent = 'Copied ✓'; }
+    catch(e) { copyBtn.textContent = 'Select & copy'; }
+    setTimeout(() => copyBtn.textContent = 'Copy', 1800);
+  });
+
 </script>
 </body>
 </html>
