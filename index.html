@@ -1,395 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bajes Yaghi | Portfolio</title>
-    <style>
-        :root {
-            --bg: #050505;
-            --glass: rgba(255,255,255,0.03);
-            --glass-border: rgba(255,255,255,0.1);
-            --accent: #10b981;
-            --accent-glow: rgba(16,185,129,0.25);
-            --text: #ffffff;
-            --text-dim: #a1a1aa;
-        }
-        [data-theme="light"] {
-            --bg: #f4f4f5;
-            --glass: rgba(0,0,0,0.04);
-            --glass-border: rgba(0,0,0,0.1);
-            --accent: #059669;
-            --accent-glow: rgba(5,150,105,0.15);
-            --text: #09090b;
-            --text-dim: #52525b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bajes Yaghi: Software, Mobile & Networks</title>
+<meta name="description" content="Bajes Yaghi, Computer Science undergraduate at UKM. Mobile apps, full-stack web systems and secure networks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f6f4; --ink:#0f1115; --muted:#5d636e; --line:#e0e1de;
+    --accent:#2b4cf2; --card:#eeeeeb;
+    --serif:'Bricolage Grotesque',system-ui,sans-serif;
+    --sans:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  [data-theme="dark"]{
+    --paper:#0c0e11; --ink:#e7e9ec; --muted:#8a919c; --line:#22262c;
+    --accent:#7f98ff; --card:#13161a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;
+       -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:var(--paper)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;text-transform:uppercase}
 
-        * { margin:0; padding:0; box-sizing:border-box; }
+  /* top bar */
+  header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+  .name{font-weight:600;letter-spacing:-.01em}
+  .bar nav{display:flex;gap:28px}
+  .bar nav a{color:var(--muted);transition:color .2s}
+  .bar nav a:hover{color:var(--ink)}
+  .bar-right{display:flex;align-items:center;gap:20px;color:var(--muted)}
+  .toggle{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;
+          padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:11.5px;text-transform:uppercase}
+  .toggle:hover{border-color:var(--ink)}
 
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            transition: background 0.4s ease, color 0.4s ease;
-        }
+  /* hero */
+  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+  .status{display:inline-flex;align-items:center;gap:10px;color:var(--muted);margin-bottom:36px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#3aa65b;box-shadow:0 0 0 4px rgba(58,166,91,.18)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.6vw,104px);line-height:.98;letter-spacing:-.035em;max-width:14ch}
+  h1 em{color:var(--accent);font-style:normal}
+  .hero-foot{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:64px}
+  .hero-foot p{max-width:52ch;color:var(--muted);font-size:18px}
+  .hero-foot p strong{color:var(--ink);font-weight:500}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:1px solid var(--ink);font-weight:500;font-size:15px;transition:all .2s}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
-        .bg-aura {
-            position: fixed; inset: 0; z-index: -1;
-            background: radial-gradient(circle at var(--x,50%) var(--y,50%), var(--accent-glow) 0%, transparent 55%);
-            filter: blur(60px);
-            pointer-events: none;
-        }
+  /* section head */
+  section{padding:100px 0}
+  .head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:56px}
+  .head .mono{color:var(--muted);padding-top:12px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.03em}
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  /* featured */
+  .featured{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:56px;background:var(--card)}
+  .feat-text{padding:44px;display:flex;flex-direction:column;gap:20px}
+  .feat-text h3{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;letter-spacing:-.03em}
+  .feat-text p{color:var(--muted);max-width:46ch}
+  .pill{align-self:flex-start;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:4px 10px}
+  .stack{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);margin-top:auto}
+  .feat-visual{background:var(--ink);position:relative;min-height:340px;overflow:hidden}
+  .feat-visual svg{position:absolute;inset:0;width:100%;height:100%}
 
-        nav {
-            padding: 1.8rem 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  /* project index */
+  .index{border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:70px 1.1fr 1.6fr 160px;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .25s}
+  .row:hover{padding-left:12px}
+  .row:hover h4{color:var(--accent)}
+  .row .num{color:var(--muted);padding-top:6px}
+  .row .num.live{color:var(--accent)}
+  .row h4{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.02em;transition:color .2s}
+  .row p{color:var(--muted);font-size:16px}
+  .row .tech{color:var(--muted);line-height:1.9;text-align:right}
 
-        .logo { font-weight: 900; font-size: 1.4rem; letter-spacing: -1px; }
-        .logo span { color: var(--accent); }
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+  .skill{padding:28px 24px 28px 0;border-right:1px solid var(--line)}
+  .skill:not(:first-child){padding-left:24px}
+  .skill:last-child{border-right:none}
+  .skill .mono{color:var(--accent);margin-bottom:18px;display:block}
+  .skill ul{list-style:none}
+  .skill li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .skill li:last-child{border:none}
 
-        .nav-right { display: flex; gap: 0.75rem; align-items: center; }
+  /* about */
+  .about{display:grid;grid-template-columns:220px 1fr;gap:40px}
+  .about .mono{color:var(--muted);padding-top:12px}
+  .about p{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.7vw,32px);line-height:1.3;letter-spacing:-.02em;max-width:32ch}
+  .about p span{color:var(--muted)}
 
-        .cv-btn {
-            background: var(--accent);
-            border: none;
-            padding: 0.55rem 1.1rem;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-            letter-spacing: 0.01em;
-            transition: opacity 0.2s, transform 0.2s;
-        }
-        .cv-btn:hover { opacity: 0.82; transform: translateY(-1px); }
+  .langs{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-top:64px}
+  .langs>.mono{color:var(--muted);padding-top:4px}
+  .langs ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+  .langs li{padding:18px 16px 0 0;display:flex;flex-direction:column;gap:6px}
+  .langs b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:-.02em}
+  .langs li .mono{color:var(--muted);font-size:11.5px}
+  /* contact */
+  .contact{background:var(--ink);color:var(--paper);padding:110px 0 40px}
+  .contact .mono{color:#8a919c}
+  .contact h2{font-size:clamp(42px,7.4vw,100px);letter-spacing:-.04em;margin:22px 0 48px}
+  .mail{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;font-size:clamp(28px,4.4vw,58px);border-bottom:1px solid #3a3f47;padding-bottom:6px;transition:color .2s,border-color .2s}
+  .mail:hover{color:var(--accent);border-color:var(--accent)}
+  .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:56px}
+  .links a{border:1px solid #2c3138;border-radius:999px;padding:11px 18px;font-size:15px;transition:all .2s}
+  .links a:hover{background:var(--paper);color:var(--ink)}
+  .links a span{color:#8a919c;margin-left:6px}
+  footer{display:flex;justify-content:space-between;margin-top:110px;padding-top:24px;border-top:1px solid #22262c;color:#8a919c}
 
-        .theme-btn {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            width: 42px; height: 42px;
-            border-radius: 10px;
-            color: var(--text);
-            font-size: 1.1rem;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .theme-btn:hover { background: var(--glass-border); }
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-        .hero {
-            min-height: 82vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 4rem 0 2rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(3.2rem, 10vw, 6.5rem);
-            line-height: 0.92;
-            font-weight: 900;
-            margin-bottom: 1.5rem;
-        }
-        .hero h1 span { color: var(--accent); display: block; }
-
-        .hero-desc {
-            font-size: 1.05rem;
-            color: var(--text-dim);
-            max-width: 600px;
-            line-height: 1.75;
-            margin-bottom: 2rem;
-        }
-
-        .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.5rem; }
-        .hero-tag {
-            font-size: 0.73rem;
-            padding: 5px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--glass-border);
-            color: var(--accent);
-            background: var(--glass);
-        }
-
-        section { padding-bottom: 7rem; }
-        .section-title {
-            font-size: 2rem;
-            font-weight: 900;
-            margin-bottom: 2.5rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(12px);
-            padding: 2rem;
-            border-radius: 24px;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), border-color 0.3s;
-        }
-        .card:hover { transform: translateY(-8px); border-color: var(--accent); }
-
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1.2rem;
-        }
-
-        .card-icon { font-size: 1.6rem; line-height: 1; }
-
-        .badge {
-            font-size: 0.62rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .badge-active { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
-        .badge-done   { background: rgba(161,161,170,0.08); color: var(--text-dim); border: 1px solid var(--glass-border); }
-
-        .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.65rem; }
-        .card p  { font-size: 0.88rem; color: var(--text-dim); line-height: 1.65; flex: 1; margin-bottom: 1.25rem; }
-
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-        .tag {
-            font-size: 0.67rem;
-            padding: 3px 9px;
-            border-radius: 12px;
-            background: var(--glass-border);
-            color: var(--accent);
-        }
-
-        .contact-card {
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-        .contact-card p {
-            color: var(--text-dim);
-            font-size: 1rem;
-            line-height: 1.7;
-            max-width: 520px;
-            margin: 0 auto 2rem;
-        }
-        .contact-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
-        .contact-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-dim);
-            transition: color 0.2s, transform 0.2s;
-        }
-        .contact-link:hover { color: var(--accent); transform: translateY(-3px); }
-        .contact-link .icon { font-size: 1.8rem; }
-
-        .wa-float {
-            position: fixed; bottom: 36px; right: 36px;
-            background: #25d366;
-            width: 54px; height: 54px;
-            border-radius: 16px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem;
-            color: white;
-            text-decoration: none;
-            box-shadow: 0 8px 24px rgba(37,211,102,0.25);
-            z-index: 1000;
-            transition: transform 0.2s;
-        }
-        .wa-float:hover { transform: scale(1.08); }
-
-        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
-        .reveal.active { opacity: 1; transform: none; }
-
-        @media (max-width: 600px) {
-            .hero h1 { font-size: clamp(2.6rem, 14vw, 4rem); }
-            .grid { grid-template-columns: 1fr; }
-        }
-    </style>
+  @media (max-width:900px){
+    .bar nav,.clock{display:none}
+    .hero{padding:70px 0 60px}
+    .hero-foot,.head,.about,.featured{grid-template-columns:1fr}
+    .head,.about{gap:8px}
+    .feat-visual{min-height:240px}
+    .feat-text{padding:30px}
+    .row{grid-template-columns:58px 1fr;gap:10px 16px}
+    .row p,.row .tech{grid-column:2;text-align:left}
+    .skills{grid-template-columns:1fr 1fr}
+    .skill{padding:24px 16px!important;border-bottom:1px solid var(--line)}
+    .skill:nth-child(2n){border-right:none}
+    section{padding:72px 0}
+    footer{flex-direction:column;gap:8px}
+    .langs{grid-template-columns:1fr;gap:8px}
+    .langs ul{grid-template-columns:1fr 1fr;row-gap:16px}
+  }
+</style>
 </head>
 <body>
 
-<div class="bg-aura" id="aura"></div>
-
-<div class="container">
-
-    <nav>
-        <div class="logo">BAJES<span>.</span></div>
-        <div class="nav-right">
-            <a class="cv-btn" href="BajesCV.pdf" download="Bajes_Yaghi_CV.pdf">&#8595; Download CV</a>
-            <button class="theme-btn" id="theme-toggle" title="Toggle theme">&#9790;</button>
-        </div>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="name">Bajes Yaghi</a>
+    <nav class="mono">
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
+    <div class="bar-right">
+      <span class="mono clock" id="clock">Bangi, MY</span>
+      <button class="toggle" id="toggle" aria-label="Toggle dark mode">Dark</button>
+    </div>
+  </div>
+</header>
 
-    <section class="hero">
-        <h1 class="reveal">Bajes <span>Yaghi.</span></h1>
-        <p class="hero-desc reveal">
-            Computer Science undergraduate at UKM with hands-on experience in mobile app development,
-            network administration, and cybersecurity. Building practical, user-centred solutions —
-            from AI-integrated mobile apps to secure network architectures.
-        </p>
-        <div class="hero-tags reveal">
-            <span class="hero-tag">Flutter · Dart · Kotlin</span>
-            <span class="hero-tag">Python · JavaScript · PHP</span>
-            <span class="hero-tag">Firebase · Google Maps API</span>
-            <span class="hero-tag">Cisco / CCNA</span>
-            <span class="hero-tag">Cybersecurity</span>
-            <span class="hero-tag">SQL · Database Admin</span>
+<main id="top">
+  <div class="wrap hero">
+    <div class="status mono rv"><span class="dot"></span> Intern at BlackBerry CCoE · Open to opportunities</div>
+    <h1 class="rv">I build apps, systems &amp; networks that <em>actually work.</em></h1>
+    <div class="hero-foot">
+      <p class="rv">Computer Science undergraduate at <strong>Universiti Kebangsaan Malaysia</strong>. I work across mobile development, full-stack web, and network security, building practical, user-centred software from the database up.</p>
+      <div class="btns rv">
+        <a class="btn solid" href="#work">See my work ↓</a>
+        <a class="btn" href="BajesCV.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono">Selected work</span>
+        <h2>Things I've built.</h2>
+      </div>
+
+      <article class="featured rv">
+        <div class="feat-text">
+          <span class="pill mono">● Currently building</span>
+          <h3>QuietSpace</h3>
+          <p>A cross-platform study finder for UKM students. It shows which study zones are free right now and uses AI to predict campus crowding, so you stop walking from library to library looking for a seat.</p>
+          <div class="stack mono"><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Google Maps API</span><span>AI prediction</span></div>
         </div>
-    </section>
-
-    <section id="projects">
-        <h2 class="section-title reveal">Projects</h2>
-        <div class="grid">
-
-            <div class="card reveal">
-                <div class="card-top">
-                    <span class="card-icon">&#128205;</span>
-                    <span class="badge badge-active">Active</span>
-                </div>
-                <h3>QuietSpace — AI Study Finder</h3>
-                <p>Cross-platform mobile app helping UKM students locate available study zones and predict campus crowding in real time. Powered by Firebase and Google Maps API, built with Flutter for Android and iOS.</p>
-                <div class="tags">
-                    <span class="tag">Flutter</span>
-                    <span class="tag">Dart</span>
-                    <span class="tag">Firebase</span>
-                    <span class="tag">Google Maps API</span>
-                    <span class="tag">AI</span>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="card-top">
-                    <span class="card-icon">&#8987;</span>
-                    <span class="badge badge-done">Completed</span>
-                </div>
-                <h3>Hublot Inventory Management</h3>
-                <p>Full-stack web-based POS and inventory system for luxury retail. Features role-based access control, automated invoice generation, and a glassmorphism UI with dynamic light/dark theming.</p>
-                <div class="tags">
-                    <span class="tag">PHP</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">Bootstrap</span>
-                    <span class="tag">LAMP Stack</span>
-                    <span class="tag">RBAC</span>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="card-top">
-                    <span class="card-icon">&#128138;</span>
-                    <span class="badge badge-done">Completed</span>
-                </div>
-                <h3>MedTime — Medication Tracker</h3>
-                <p>Native Android wellness app aligned with SDG 3 for tracking patient medication schedules. Features real-time UI via ViewModel, 5-screen navigation, and a Material You interface with custom time-pickers.</p>
-                <div class="tags">
-                    <span class="tag">Kotlin</span>
-                    <span class="tag">Jetpack Compose</span>
-                    <span class="tag">Android Studio</span>
-                    <span class="tag">Material You</span>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="card-top">
-                    <span class="card-icon">&#128274;</span>
-                    <span class="badge badge-done">Completed</span>
-                </div>
-                <h3>Secure Network Topology</h3>
-                <p>Forensic-ready enterprise network design with IDS/IPS, OSPF routing, NAT, VLANs, and ACLs. Fully designed and simulated in Cisco Packet Tracer with complete documentation.</p>
-                <div class="tags">
-                    <span class="tag">Cisco Packet Tracer</span>
-                    <span class="tag">OSPF</span>
-                    <span class="tag">NAT / ACLs</span>
-                    <span class="tag">IDS/IPS</span>
-                    <span class="tag">VLANs</span>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="card-top">
-                    <span class="card-icon">&#128187;</span>
-                    <span class="badge badge-done">Completed</span>
-                </div>
-                <h3>PHP MVC Web Application</h3>
-                <p>Custom-built MVC framework in PHP for academic project and data management. Structured with clean separation of concerns, dynamic routing, and MySQL-backed data handling via PDO.</p>
-                <div class="tags">
-                    <span class="tag">PHP</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">MVC</span>
-                    <span class="tag">PDO</span>
-                </div>
-            </div>
-
+        <div class="feat-visual" aria-hidden="true">
+          <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1f2329" stroke-width="1"/></pattern>
+            </defs>
+            <rect width="400" height="340" fill="url(#g)"/>
+            <path d="M-10 250 C80 230 120 120 210 140 S330 60 420 80" fill="none" stroke="#2a2f37" stroke-width="14"/>
+            <path d="M60 -10 L110 360" stroke="#2a2f37" stroke-width="10"/>
+            <rect x="140" y="170" width="70" height="50" fill="#1c2026"/>
+            <rect x="250" y="190" width="90" height="60" fill="#1c2026"/>
+            <rect x="230" y="40" width="60" height="70" fill="#1c2026"/>
+            <g font-family="JetBrains Mono, monospace" font-size="10" fill="#e7e9ec">
+              <circle cx="175" cy="195" r="7" fill="#3aa65b"/><circle cx="175" cy="195" r="16" fill="none" stroke="#3aa65b" opacity=".4"/>
+              <text x="190" y="170">LIB · 12 free</text>
+              <circle cx="295" cy="220" r="7" fill="#7f98ff"/>
+              <text x="275" y="270">FTSM · busy</text>
+              <circle cx="260" cy="75" r="7" fill="#e8b33a"/>
+              <text x="275" y="60">PTSL · 40%</text>
+            </g>
+          </svg>
         </div>
-    </section>
+      </article>
 
-    <section id="contact">
-        <h2 class="section-title reveal">Get in Touch</h2>
-        <div class="contact-card reveal">
-            <p>Open to opportunities in software development, network administration, and database engineering. Feel free to reach out for collaborations or technical discussions.</p>
-            <div class="contact-links">
-                <a class="contact-link" href="https://www.linkedin.com/in/bajes-m-b-yaghi-35b415346/" target="_blank">
-                    <span class="icon">&#128188;</span> LinkedIn
-                </a>
-                <a class="contact-link" href="https://github.com/3ajes" target="_blank">
-                    <span class="icon">&#128008;</span> GitHub
-                </a>
-                <a class="contact-link" href="mailto:bajesyaghi7@gmail.com">
-                    <span class="icon">&#9993;</span> Email
-                </a>
-            </div>
+      <div class="index">
+        <a class="row rv" href="https://webcraft.software" target="_blank" rel="noopener">
+          <span class="num mono live">Live ↗</span>
+          <h4>WebCraft</h4>
+          <p>A web design studio I run with fellow UKM CS students, building sites for small businesses: custom websites, e-commerce with Stripe, PayPal and Razorpay payments, landing pages, SEO and ongoing maintenance.</p>
+          <span class="tech mono">React · Next.js<br>Node.js<br>SEO · Payments</span>
+        </a>
+        <a class="row rv" href="https://url-ruddy-ten.vercel.app" target="_blank" rel="noopener">
+          <span class="num mono live">Live ↗</span>
+          <h4>SentryURL</h4>
+          <p>A zero-trust URL threat scanner. It scores any link from 0 to 100 by checking for punycode homographs, brand-impersonating subdomains, raw IPs on unsafe ports, credential tricks with @, high-entropy (DGA-style) domains and risky TLDs, then logs a forensic report.</p>
+          <span class="tech mono">Cybersecurity<br>Heuristics · Entropy<br>Vercel</span>
+        </a>
+        <div class="row rv">
+          <span class="num mono">Done</span>
+          <h4>Hublot Inventory &amp; POS</h4>
+          <p>Full-stack point-of-sale and inventory system for luxury retail. Staff manage customers, stock and order history, with role-based access control and automatic invoices with unique IDs.</p>
+          <span class="tech mono">PHP · MySQL<br>Bootstrap · LAMP<br>RBAC</span>
         </div>
-    </section>
+        <div class="row rv">
+          <span class="num mono">Done</span>
+          <h4>MedTime</h4>
+          <p>Native Android medication tracker aligned with UN SDG 3. Five-screen navigation, reactive UI through ViewModel, and a Material You interface with custom time pickers for dose alerts.</p>
+          <span class="tech mono">Kotlin<br>Jetpack Compose<br>Material You</span>
+        </div>
+        <div class="row rv">
+          <span class="num mono">Done</span>
+          <h4>Secure Network Topology</h4>
+          <p>Forensic-ready enterprise network with IDS/IPS, OSPF routing, NAT, VLAN segmentation and ACLs, fully designed, simulated and documented in Cisco Packet Tracer.</p>
+          <span class="tech mono">Packet Tracer · OSPF<br>NAT / ACL · VLAN<br>IDS / IPS</span>
+        </div>
+        <div class="row rv">
+          <span class="num mono">Done</span>
+          <h4>PHP MVC Framework</h4>
+          <p>A custom MVC framework written from scratch for academic project management, with dynamic routing, clean separation of concerns and secure MySQL access through PDO.</p>
+          <span class="tech mono">PHP · MySQL<br>PDO<br>MVC</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <section id="experience" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono">Experience</span>
+        <h2>Where I've worked.</h2>
+      </div>
+      <div class="index">
+        <div class="row rv">
+          <span class="num mono live">Now</span>
+          <h4>BlackBerry: Cybersecurity Center of Excellence</h4>
+          <p>Intern at BlackBerry's CCoE in Malaysia, working in a professional cybersecurity environment alongside my studies.</p>
+          <span class="tech mono">Internship<br>Present</span>
+        </div>
+        <div class="row rv">
+          <span class="num mono">Past</span>
+          <h4>Bee Gallery, Penang: Tourist Guide</h4>
+          <p>Guided local and international visitors through the gallery, presenting the history of beekeeping and the benefits of bee products. Working with visitors every day is where my Bahasa Malaysia became fluent.</p>
+          <span class="tech mono">5 months<br>Hybrid</span>
+        </div>
+        <div class="row rv">
+          <span class="num mono">Edu</span>
+          <h4>Universiti Kebangsaan Malaysia</h4>
+          <p>Bachelor of Computer Science. Coursework and projects across mobile development, web systems, databases and network security.</p>
+          <span class="tech mono">B.CS<br>In progress</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-top:20px">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono">Toolkit</span>
+        <h2>What I work with.</h2>
+      </div>
+      <div class="skills rv">
+        <div class="skill"><span class="mono">Mobile</span><ul><li>Flutter / Dart</li><li>Kotlin</li><li>Jetpack Compose</li><li>Android Studio</li></ul></div>
+        <div class="skill"><span class="mono">Web</span><ul><li>PHP (MVC)</li><li>JavaScript</li><li>Python</li><li>Bootstrap</li></ul></div>
+        <div class="skill"><span class="mono">Networks &amp; Security</span><ul><li>Cisco / CCNA</li><li>OSPF, VLAN, NAT</li><li>ACLs, IDS/IPS</li><li>Packet Tracer</li></ul></div>
+        <div class="skill"><span class="mono">Data &amp; Cloud</span><ul><li>SQL / MySQL</li><li>Database administration</li><li>Firebase</li><li>Google Maps API</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:20px">
+    <div class="wrap about rv">
+      <span class="mono">About</span>
+      <p>I like problems that sit between layers: <span>the app on your phone, the server behind it, and the network that connects them.</span> I'm looking for roles in software development, network administration and database engineering.</p>
+    </div>
+    <div class="wrap langs rv">
+      <span class="mono">Languages</span>
+      <ul>
+        <li><b>Arabic</b><span class="mono">Fluent</span></li>
+        <li><b>English</b><span class="mono">Fluent</span></li>
+        <li><b>Bahasa Malaysia</b><span class="mono">Fluent</span></li>
+        <li><b>Spanish</b><span class="mono">Conversational basics</span></li>
+        <li><b>Mandarin</b><span class="mono">Basic</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <span class="mono">Contact</span>
+    <h2>Let's build something.</h2>
+    <a class="mail" href="mailto:bajesyaghi7@gmail.com">bajesyaghi7@gmail.com ↗</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/bajes-m-b-yaghi-35b415346/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+      <a href="https://github.com/3ajes" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      <a href="https://wa.me/60143232584" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+      <a href="BajesCV.pdf" target="_blank" rel="noopener">CV (PDF) <span>↓</span></a>
+    </div>
+    <footer class="mono">
+      <span>© <span id="yr"></span> Bajes Yaghi</span>
+      <span>Hand-built · Hosted on GitHub Pages</span>
+    </footer>
+  </div>
 </div>
 
-<a class="wa-float" href="https://wa.me/60143232584" target="_blank" title="WhatsApp">&#128172;</a>
-
 <script>
-    const aura = document.getElementById('aura');
-    document.addEventListener('mousemove', e => {
-        aura.style.setProperty('--x', (e.clientX / window.innerWidth  * 100) + '%');
-        aura.style.setProperty('--y', (e.clientY / window.innerHeight * 100) + '%');
-    });
+  // theme
+  const root = document.documentElement, btn = document.getElementById('toggle');
+  function setTheme(t){ root.setAttribute('data-theme', t); btn.textContent = t === 'dark' ? 'Light' : 'Dark';
+    try{ localStorage.setItem('theme', t); }catch(e){} }
+  let saved = null; try{ saved = localStorage.getItem('theme'); }catch(e){}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
-    const btn = document.getElementById('theme-toggle');
-    btn.addEventListener('click', () => {
-        const isLight = document.body.getAttribute('data-theme') === 'light';
-        document.body.setAttribute('data-theme', isLight ? '' : 'light');
-        btn.innerHTML = isLight ? '&#9790;' : '&#9728;';
-    });
+  // local time in Malaysia
+  const clock = document.getElementById('clock');
+  function tick(){ clock.textContent = 'Bangi, MY · ' + new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour:'2-digit',minute:'2-digit'}); }
+  tick(); setInterval(tick, 30000);
+  document.getElementById('yr').textContent = new Date().getFullYear();
 
-    function reveal() {
-        document.querySelectorAll('.reveal').forEach(el => {
-            if (el.getBoundingClientRect().top < window.innerHeight - 60)
-                el.classList.add('active');
-        });
-    }
-    window.addEventListener('scroll', reveal);
-    window.addEventListener('load', reveal);
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
 </script>
-
 </body>
 </html>
